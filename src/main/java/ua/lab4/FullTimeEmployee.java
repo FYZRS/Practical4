@@ -3,7 +3,7 @@ package ua.lab4;
 import java.math.BigDecimal;
 
 /** Штатний працівник. Додаткове поле — кількість днів відпустки на рік. */
-public final class FullTimeEmployee extends Employee {
+public class FullTimeEmployee extends Employee {
     private final int vacationDays;
 
     /** Перевіряє загальні дані та додатковий параметр працівника. */
