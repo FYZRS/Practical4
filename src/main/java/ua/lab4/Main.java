@@ -11,7 +11,7 @@ public class Main {
 
     /** Запускає програму й обробляє завершення потоку введення. */
     public static void main(String[] args) {
-        System.out.println("Практична робота №7. Варіант 4. Станіслав Тарасенко");
+        System.out.println("Практична робота №8. Варіант 4. Станіслав Тарасенко");
         try (Scanner input = new Scanner(System.in)) {
             new Main().run(input);
         } catch (NoSuchElementException e) {
@@ -22,20 +22,28 @@ public class Main {
     /** Обробляє вибір користувача до команди виходу. */
     private void run(Scanner input) {
         while (true) {
-            System.out.println("1. Додати працівника");
-            System.out.println("2. Додати працівника за контрактом");
-            System.out.println("3. Додати штатного працівника");
-            System.out.println("4. Показати всіх працівників");
-            System.out.println("5. Завершити роботу");
-            int choice = readNumber(input, "Ваш вибір: ", 1, 5);
-            if (choice == 5) return;
-            if (choice == 4) {
-                showEmployees();
-            } else {
-                employees.add(readEmployee(input, choice));
-                System.out.println("Працівника додано.");
-            }
+            System.out.println("1. Створити новий об’єкт");
+            System.out.println("2. Вивести інформацію про всі об’єкти");
+            System.out.println("3. Завершити роботу");
+            int choice = readNumber(input, "Ваш вибір: ", 1, 3);
+            if (choice == 3) return;
+            if (choice == 2) showEmployees();
+            else createEmployee(input);
         }
+    }
+
+    /** Дає змогу повернутися до головного меню без створення запису. */
+    private void createEmployee(Scanner input) {
+        System.out.println("1. Працівник");
+        System.out.println("2. Працівник за контрактом");
+        System.out.println("3. Штатний працівник");
+        System.out.println("4. Працівник проєкту");
+        System.out.println("5. Керівник команди");
+        System.out.println("0. Повернутися до головного меню");
+        int type = readNumber(input, "Тип об’єкта: ", 0, 5);
+        if (type == 0) return;
+        employees.add(readEmployee(input, type));
+        System.out.println("Працівника додано.");
     }
 
     /** Зчитує спільні поля, потім запитує дані вибраного типу. */
@@ -56,6 +64,12 @@ public class Main {
                     readNumber(input, "Строк контракту (міс.): ", 1, Integer.MAX_VALUE));
             case 3 -> new FullTimeEmployee(name, position, salary, department, mode,
                     readNumber(input, "Відпустка (днів на рік): ", 0, 365));
+            case 4 -> new ProjectEmployee(name, position, salary, department, mode,
+                    readNumber(input, "Строк контракту (міс.): ", 1, Integer.MAX_VALUE),
+                    readText(input, "Назва проєкту: "));
+            case 5 -> new TeamLead(name, position, salary, department, mode,
+                    readNumber(input, "Відпустка (днів на рік): ", 0, 365),
+                    readNumber(input, "Кількість підлеглих: ", 1, Integer.MAX_VALUE));
             default -> throw new IllegalArgumentException("Невідомий тип працівника.");
         };
     }
