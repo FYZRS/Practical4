@@ -3,7 +3,7 @@ package ua.lab4;
 import java.math.BigDecimal;
 
 /** Працівник за контрактом. Додаткове поле — строк контракту в місяцях. */
-public final class ContractEmployee extends Employee {
+public class ContractEmployee extends Employee {
     private final int contractMonths;
 
     /** Перевіряє загальні дані та додатковий параметр працівника. */
