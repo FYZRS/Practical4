@@ -43,7 +43,6 @@ public class Main {
                 int count = Integer.parseInt(value);
                 if (count > 0) return count;
             } catch (NumberFormatException e) {
-                // Повторюємо запит і для тексту, і для чисел поза межами int.
             }
             System.out.println("Введіть ціле число більше нуля.");
         }
