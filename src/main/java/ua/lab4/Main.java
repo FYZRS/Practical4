@@ -18,8 +18,7 @@ public class Main {
                 employees.add(new Employee(name, position, salary));
             }
 
-            System.out.println("
-Список працівників");
+            System.out.println("\nСписок працівників");
             for (Employee employee : employees) {
                 System.out.println(employee.toString());
             }
