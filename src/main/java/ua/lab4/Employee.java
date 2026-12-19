@@ -24,6 +24,14 @@ public final class Employee {
         setSalary(salary);
     }
 
+    /** Відхиляє відсутній або порожній текст до зміни поля. */
+    private static String requireText(String value, String message) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(message);
+        }
+        return value.strip();
+    }
+
     /** Повертає назву відділу. */
     public String getDepartment() {
         return department;
@@ -31,10 +39,7 @@ public final class Employee {
 
     /** Задає назву відділу без зайвих пробілів. */
     public void setDepartment(String department) {
-        if (department == null || department.isBlank()) {
-            throw new IllegalArgumentException("Вкажіть відділ.");
-        }
-        this.department = department.strip();
+        this.department = requireText(department, "Вкажіть відділ.");
     }
 
     /** Повертає ім’я та прізвище. */
@@ -44,10 +49,7 @@ public final class Employee {
 
     /** Перевіряє та зберігає ім’я і прізвище. */
     public void setFullName(String fullName) {
-        if (fullName == null || fullName.isBlank()) {
-            throw new IllegalArgumentException("Вкажіть ім’я та прізвище.");
-        }
-        this.fullName = fullName.strip();
+        this.fullName = requireText(fullName, "Вкажіть ім’я та прізвище.");
     }
 
     /** Повертає посаду. */
@@ -57,10 +59,7 @@ public final class Employee {
 
     /** Перевіряє та зберігає посаду. */
     public void setPosition(String position) {
-        if (position == null || position.isBlank()) {
-            throw new IllegalArgumentException("Вкажіть посаду.");
-        }
-        this.position = position.strip();
+        this.position = requireText(position, "Вкажіть посаду.");
     }
 
     /** Повертає зарплату в гривнях із копійками. */
@@ -73,7 +72,11 @@ public final class Employee {
         if (salary == null || salary.signum() < 0) {
             throw new IllegalArgumentException("Зарплата має бути невід’ємною.");
         }
-        this.salary = salary.setScale(2, RoundingMode.UNNECESSARY);
+        try {
+            this.salary = salary.setScale(2, RoundingMode.UNNECESSARY);
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException("Вкажіть суму з точністю до копійки.", e);
+        }
     }
 
     /** Формує рядок списку працівників. */
