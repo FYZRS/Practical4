@@ -6,6 +6,7 @@ import java.util.Objects;
 
 /** Дані працівника та його місячна зарплата у гривнях. */
 public final class Employee {
+    private static int createdCount;
     private String fullName;
     private String position;
     private BigDecimal salary;
@@ -30,6 +31,26 @@ public final class Employee {
         setFullName(fullName);
         setPosition(position);
         setSalary(salary);
+        createdCount++;
+    }
+
+    /** Копіює дані працівника, зберігаючи посилання на спільний відділ. */
+    public Employee(Employee source) {
+        this(requireSource(source).fullName, source.position, source.salary,
+                source.department, source.workMode);
+    }
+
+    /** Відхиляє відсутній оригінал до читання його полів. */
+    private static Employee requireSource(Employee source) {
+        if (source == null) {
+            throw new IllegalArgumentException("Виберіть працівника для копіювання.");
+        }
+        return source;
+    }
+
+    /** Повертає кількість успішно створених працівників, включно з копіями. */
+    public static int getCreatedCount() {
+        return createdCount;
     }
 
     /** Відхиляє відсутній або порожній текст до зміни поля. */
