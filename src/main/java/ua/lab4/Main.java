@@ -5,28 +5,51 @@ import java.util.ArrayList;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
+/** Консольне меню для створення та перегляду працівників. */
 public class Main {
+    /** Виконує команди до вибору виходу або завершення потоку введення. */
     public static void main(String[] args) {
+        ArrayList<Employee> employees = new ArrayList<>();
         try (Scanner input = new Scanner(System.in)) {
-            int count = readCount(input);
-            ArrayList<Employee> employees = new ArrayList<>();
-            for (int i = 0; i < count; i++) {
-                System.out.println("Працівник №" + (i + 1));
-                String name = readText(input, "Ім’я та прізвище: ");
-                String position = readText(input, "Посада: ");
-                BigDecimal salary = readSalary(input);
-                employees.add(new Employee(name, position, salary));
-            }
-
-            System.out.println("\nСписок працівників");
-            for (Employee employee : employees) {
-                System.out.println(employee.toString());
+            while (true) {
+                System.out.println("1. Додати працівника");
+                System.out.println("2. Показати всіх працівників");
+                System.out.println("3. Завершити роботу");
+                switch (readText(input, "Ваш вибір: ")) {
+                    case "1" -> {
+                        employees.add(readEmployee(input));
+                        System.out.println("Працівника додано.");
+                    }
+                    case "2" -> showEmployees(employees);
+                    case "3" -> { return; }
+                    default -> System.out.println("Виберіть 1, 2 або 3.");
+                }
             }
         } catch (NoSuchElementException e) {
-            System.out.println("Введення завершено до заповнення списку.");
+            System.out.println("Введення завершено.");
         }
     }
 
+    /** Зчитує дані працівника й повторює запит суми після помилки. */
+    private static Employee readEmployee(Scanner input) {
+        String name = readText(input, "Ім’я та прізвище: ");
+        String position = readText(input, "Посада: ");
+        String department = readText(input, "Відділ: ");
+        while (true) {
+            String value = readText(input, "Зарплата (грн): ").replace(',', '.');
+            if (!value.matches("-?[0-9]+([.][0-9]+)?")) {
+                System.out.println("Введіть число, наприклад 25000,50.");
+                continue;
+            }
+            try {
+                return new Employee(name, position, new BigDecimal(value), department);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    /** Запитує непорожній рядок і прибирає крайні пробіли. */
     private static String readText(Scanner input, String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -36,25 +59,13 @@ public class Main {
         }
     }
 
-    private static int readCount(Scanner input) {
-        while (true) {
-            String value = readText(input, "Кількість працівників: ");
-            try {
-                int count = Integer.parseInt(value);
-                if (count > 0) return count;
-            } catch (NumberFormatException e) {
-            }
-            System.out.println("Введіть ціле число більше нуля.");
+    /** Виводить список у порядку додавання або повідомляє, що він порожній. */
+    private static void showEmployees(ArrayList<Employee> employees) {
+        if (employees.isEmpty()) {
+            System.out.println("Список порожній.");
         }
-    }
-
-    private static BigDecimal readSalary(Scanner input) {
-        while (true) {
-            String value = readText(input, "Зарплата (грн): ").replace(',', '.');
-            if (value.matches("[0-9]+([.][0-9]{1,2})?")) {
-                return new BigDecimal(value);
-            }
-            System.out.println("Введіть невід’ємну суму, наприклад 25000,50.");
+        for (Employee employee : employees) {
+            System.out.println(employee);
         }
     }
 }
