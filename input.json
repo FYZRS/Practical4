@@ -1,0 +1,48 @@
+[
+  {
+    "type": "Employee",
+    "fullName": "Олег",
+    "position": "Юрист",
+    "department": "Право",
+    "mode": "OFFICE",
+    "salary": 20000
+  },
+  {
+    "type": "ContractEmployee",
+    "fullName": "Іра",
+    "position": "Автор",
+    "department": "Медіа",
+    "mode": "OFFICE",
+    "salary": 15000,
+    "contractMonths": 3
+  },
+  {
+    "type": "FullTimeEmployee",
+    "fullName": "Єва",
+    "position": "Редактор",
+    "department": "Медіа",
+    "mode": "OFFICE",
+    "salary": 18000,
+    "vacationDays": 20
+  },
+  {
+    "type": "ProjectEmployee",
+    "fullName": "Іван",
+    "position": "Інженер",
+    "department": "ІТ",
+    "mode": "REMOTE",
+    "salary": 10000.25,
+    "contractMonths": 6,
+    "projectName": "Орбіта"
+  },
+  {
+    "type": "TeamLead",
+    "fullName": "Анна",
+    "position": "Керівник",
+    "department": "ІТ",
+    "mode": "HYBRID",
+    "salary": 35000,
+    "vacationDays": 24,
+    "directReports": 4
+  }
+]

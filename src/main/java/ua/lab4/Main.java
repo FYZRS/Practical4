@@ -1,5 +1,7 @@
 package ua.lab4;
 
+import java.io.IOException;
+import java.nio.file.Path;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.NoSuchElementException;
@@ -7,15 +9,40 @@ import java.util.Scanner;
 
 /** Меню для роботи з єдиним списком працівників різних типів. */
 public class Main {
-    private final ArrayList<Employee> employees = new ArrayList<>();
+    private final ArrayList<Employee> employees;
 
-    /** Запускає програму й обробляє завершення потоку введення. */
+    /** Використовує список, відновлений з вибраного файлу. */
+    private Main(ArrayList<Employee> employees) {
+        this.employees = employees;
+    }
+
+    /** Завантажує дані перед меню та зберігає їх після виходу або кінця введення. */
     public static void main(String[] args) {
-        System.out.println("Практична робота №8. Варіант 4. Станіслав Тарасенко");
+        System.out.println("Практична робота №9. Варіант 4. Станіслав Тарасенко");
+        if (args.length > 1 || (args.length == 1 && !args[0].equals("--json"))) {
+            System.err.println("Запуск: java -jar target/employees.jar [--json]");
+            return;
+        }
+        Path path = Path.of(args.length == 0 ? "input.txt" : "input.json");
+        EmployeeFile file = new EmployeeFile(path);
+        ArrayList<Employee> list;
+        try {
+            list = file.load();
+        } catch (IOException e) {
+            System.err.println("Помилка читання " + path + ": " + e.getMessage());
+            return;
+        }
+        System.out.println("Завантажено з " + path + ": " + list.size());
         try (Scanner input = new Scanner(System.in)) {
-            new Main().run(input);
+            new Main(list).run(input);
         } catch (NoSuchElementException e) {
             System.out.println("Введення завершено.");
+        }
+        try {
+            file.save(list);
+            System.out.println("Збережено у " + path + ": " + list.size());
+        } catch (IOException e) {
+            System.err.println("Помилка запису " + path + ": " + e.getMessage());
         }
     }
 
