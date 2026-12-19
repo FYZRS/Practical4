@@ -5,12 +5,11 @@ import java.math.RoundingMode;
 import java.util.Objects;
 
 /** Дані працівника та його місячна зарплата у гривнях. */
-public final class Employee {
-    private static int createdCount;
+public class Employee {
     private String fullName;
     private String position;
     private BigDecimal salary;
-    private Department department;
+    private String department;
     private WorkMode workMode;
 
     /** Створює працівника без призначеного відділу. */
@@ -20,41 +19,21 @@ public final class Employee {
 
     /** Створює працівника та перевіряє параметри через сетери. */
     public Employee(String fullName, String position, BigDecimal salary, String department) {
-        this(fullName, position, salary, new Department(department), WorkMode.OFFICE);
+        this(fullName, position, salary, department, WorkMode.OFFICE);
     }
 
-    /** Приймає незалежний об’єкт відділу та формат роботи. */
+    /** Перевіряє всі спільні дані працівника. */
     public Employee(String fullName, String position, BigDecimal salary,
-                    Department department, WorkMode workMode) {
-        assignDepartment(department);
+                    String department, WorkMode workMode) {
+        setDepartment(department);
         setWorkMode(workMode);
         setFullName(fullName);
         setPosition(position);
         setSalary(salary);
-        createdCount++;
-    }
-
-    /** Копіює дані працівника, зберігаючи посилання на спільний відділ. */
-    public Employee(Employee source) {
-        this(requireSource(source).fullName, source.position, source.salary,
-                source.department, source.workMode);
-    }
-
-    /** Відхиляє відсутній оригінал до читання його полів. */
-    private static Employee requireSource(Employee source) {
-        if (source == null) {
-            throw new IllegalArgumentException("Виберіть працівника для копіювання.");
-        }
-        return source;
-    }
-
-    /** Повертає кількість успішно створених працівників, включно з копіями. */
-    public static int getCreatedCount() {
-        return createdCount;
     }
 
     /** Відхиляє відсутній або порожній текст до зміни поля. */
-    private static String requireText(String value, String message) {
+    private String requireText(String value, String message) {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(message);
         }
@@ -63,25 +42,12 @@ public final class Employee {
 
     /** Повертає назву відділу. */
     public String getDepartment() {
-        return department.getName();
-    }
-
-    /** Задає назву відділу без зайвих пробілів. */
-    public void setDepartment(String department) {
-        assignDepartment(new Department(department));
-    }
-
-    /** Повертає спільний об’єкт відділу. */
-    public Department getDepartmentObject() {
         return department;
     }
 
-    /** Призначає наявний відділ без створення його копії. */
-    public void assignDepartment(Department department) {
-        if (department == null) {
-            throw new IllegalArgumentException("Вкажіть відділ.");
-        }
-        this.department = department;
+    /** Задає назву відділу без зайвих пробілів. */
+    public final void setDepartment(String department) {
+        this.department = requireText(department, "Вкажіть відділ.");
     }
 
     /** Повертає формат роботи. */
@@ -90,7 +56,7 @@ public final class Employee {
     }
 
     /** Перевіряє наявність формату роботи. */
-    public void setWorkMode(WorkMode workMode) {
+    public final void setWorkMode(WorkMode workMode) {
         if (workMode == null) {
             throw new IllegalArgumentException("Вкажіть формат роботи.");
         }
@@ -103,7 +69,7 @@ public final class Employee {
     }
 
     /** Перевіряє та зберігає ім’я і прізвище. */
-    public void setFullName(String fullName) {
+    public final void setFullName(String fullName) {
         this.fullName = requireText(fullName, "Вкажіть ім’я та прізвище.");
     }
 
@@ -113,7 +79,7 @@ public final class Employee {
     }
 
     /** Перевіряє та зберігає посаду. */
-    public void setPosition(String position) {
+    public final void setPosition(String position) {
         this.position = requireText(position, "Вкажіть посаду.");
     }
 
@@ -123,7 +89,7 @@ public final class Employee {
     }
 
     /** Зберігає невід’ємну зарплату з точністю до копійки. */
-    public void setSalary(BigDecimal salary) {
+    public final void setSalary(BigDecimal salary) {
         if (salary == null || salary.signum() < 0) {
             throw new IllegalArgumentException("Зарплата має бути невід’ємною.");
         }
@@ -145,7 +111,8 @@ public final class Employee {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (!(obj instanceof Employee other)) return false;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Employee other = (Employee) obj;
         return fullName.equals(other.fullName)
                 && position.equals(other.position)
                 && department.equals(other.department)
