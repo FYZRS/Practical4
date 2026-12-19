@@ -6,3 +6,6 @@ target/
 .settings/
 .project
 .classpath
+input.txt-*.bak
+input.json-*.bak
+employees-*.tmp
